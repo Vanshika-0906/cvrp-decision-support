@@ -14,10 +14,66 @@ from cvrp.solver import SolveResult, solve_cvrp
 
 
 st.set_page_config(
-    page_title="CVRP Decision-Support System",
-    page_icon="🚚",
+    page_title="OptiRoute — Vehicle Routing Studio",
+    page_icon="🧭",
     layout="wide",
 )
+
+CUSTOM_CSS = """
+<style>
+    .block-container {
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
+    }
+    .hero-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0ea5e9 100%);
+        padding: 1.5rem 2rem;
+        border-radius: 14px;
+        color: #ffffff;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .hero-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+    .hero-subtitle {
+        font-size: 0.98rem;
+        color: #e0f2fe;
+        margin-top: 0.35rem;
+        margin-bottom: 0;
+    }
+    div[data-testid="stMetric"] {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .status-badge-ok {
+        display: inline-block;
+        background-color: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    .status-badge-bad {
+        display: inline-block;
+        background-color: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+</style>
+"""
 
 
 def _scale_instance_demands(instance: CVRPInstance, multiplier: float) -> CVRPInstance:
@@ -36,7 +92,8 @@ def _scale_instance_demands(instance: CVRPInstance, multiplier: float) -> CVRPIn
 def _build_route_figure(instance: CVRPInstance, result: SolveResult, title: str) -> go.Figure:
     """Build an interactive Plotly scatter+line map of depot, customers, and routes."""
     fig = go.Figure()
-    palette = px.colors.qualitative.Dark24 + px.colors.qualitative.Light24
+    palette = px.colors.qualitative.Dark24 + px.colors.qualitative.Set2
+    max_demand = max((instance.demands[nid] for nid in instance.customer_ids), default=1) or 1
 
     for idx, stat in enumerate(result.validation.route_stats):
         color = palette[idx % len(palette)]
@@ -44,25 +101,26 @@ def _build_route_figure(instance: CVRPInstance, result: SolveResult, title: str)
         xs = [instance.coords[nid][0] for nid in seq]
         ys = [instance.coords[nid][1] for nid in seq]
 
-        # Route edges
         fig.add_trace(
             go.Scatter(
                 x=xs,
                 y=ys,
                 mode="lines",
-                name=f"V{stat.vehicle_id} (d={stat.distance}, {stat.utilization_pct:.0f}%)",
+                name=f"V{stat.vehicle_id} · d={stat.distance:,} · {stat.utilization_pct:.0f}%",
                 legendgroup=f"v{stat.vehicle_id}",
-                line=dict(color=color, width=1.8),
+                line=dict(color=color, width=2.0),
+                opacity=0.85,
                 hoverinfo="skip",
             )
         )
 
-        # Customer markers on this route
         cust_ids = seq[1:-1]
         c_xs = [instance.coords[nid][0] for nid in cust_ids]
         c_ys = [instance.coords[nid][1] for nid in cust_ids]
+        sizes = [5 + 6 * (instance.demands[nid] / max_demand) for nid in cust_ids]
         hover_texts = [
-            f"Node {nid}<br>Vehicle: {stat.vehicle_id}<br>"
+            f"<b>Customer {nid}</b><br>"
+            f"Vehicle: {stat.vehicle_id}<br>"
             f"Demand: {instance.demands[nid]}<br>"
             f"Coords: ({instance.coords[nid][0]:.0f}, {instance.coords[nid][1]:.0f})"
             for nid in cust_ids
@@ -75,13 +133,17 @@ def _build_route_figure(instance: CVRPInstance, result: SolveResult, title: str)
                 name=f"V{stat.vehicle_id} stops",
                 legendgroup=f"v{stat.vehicle_id}",
                 showlegend=False,
-                marker=dict(color=color, size=6, opacity=0.9),
+                marker=dict(
+                    color=color,
+                    size=sizes,
+                    opacity=0.92,
+                    line=dict(color="white", width=0.6),
+                ),
                 text=hover_texts,
                 hoverinfo="text",
             )
         )
 
-    # Depot marker on top
     dx, dy = instance.coords[instance.depot_id]
     fig.add_trace(
         go.Scatter(
@@ -89,22 +151,60 @@ def _build_route_figure(instance: CVRPInstance, result: SolveResult, title: str)
             y=[dy],
             mode="markers",
             name=f"Depot (ID {instance.depot_id})",
-            marker=dict(color="black", size=14, symbol="star", line=dict(color="white", width=1.5)),
-            text=[f"Depot {instance.depot_id}<br>Coords: ({dx:.0f}, {dy:.0f})"],
+            marker=dict(
+                color="#0f172a",
+                size=16,
+                symbol="star",
+                line=dict(color="#facc15", width=1.8),
+            ),
+            text=[f"<b>Depot {instance.depot_id}</b><br>Coords: ({dx:.0f}, {dy:.0f})"],
             hoverinfo="text",
         )
     )
 
     fig.update_layout(
-        title=title,
+        title=dict(text=title, font=dict(size=16)),
+        template="plotly_white",
         xaxis_title="X Coordinate",
         yaxis_title="Y Coordinate",
-        height=620,
-        margin=dict(l=20, r=20, t=45, b=20),
-        legend=dict(orientation="v", yanchor="top", y=1.0, xanchor="left", x=1.02),
+        height=600,
+        margin=dict(l=20, r=20, t=50, b=20),
+        legend=dict(
+            orientation="v",
+            yanchor="top",
+            y=1.0,
+            xanchor="left",
+            x=1.01,
+            font=dict(size=11),
+        ),
         hovermode="closest",
     )
     fig.update_yaxes(scaleanchor="x", scaleratio=1)
+    return fig
+
+
+def _build_utilization_figure(df: pd.DataFrame) -> go.Figure:
+    """Build a bar chart of capacity utilization across vehicles."""
+    fig = go.Figure()
+    fig.add_trace(
+        go.Bar(
+            x=df["Vehicle"].astype(str),
+            y=df["Utilization (%)"],
+            name="Capacity Utilization (%)",
+            marker_color="#0ea5e9",
+            text=df["Utilization (%)"].map(lambda v: f"{v:.0f}%"),
+            textposition="outside",
+        )
+    )
+    fig.update_layout(
+        title="Capacity Utilization by Vehicle",
+        template="plotly_white",
+        xaxis_title="Vehicle ID",
+        yaxis_title="Utilization (%)",
+        yaxis_range=[0, 115],
+        height=340,
+        margin=dict(l=20, r=20, t=45, b=20),
+    )
     return fig
 
 
@@ -114,11 +214,24 @@ def _render_result_details(
     key_prefix: str,
     title: str,
 ) -> None:
-    """Render KPI metrics, interactive map, vehicle-wise breakdown, and export."""
+    """Render KPI metrics, interactive map, utilization chart, table, and export."""
+    badge_html = (
+        '<span class="status-badge-ok">✓ FEASIBLE SOLUTION</span>'
+        if result.is_feasible
+        else '<span class="status-badge-bad">✕ INFEASIBLE SOLUTION</span>'
+    )
+    st.markdown(badge_html, unsafe_allow_html=True)
+    st.write("")
+
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Total Distance", f"{result.total_distance:,}")
     c2.metric("Vehicles Used", f"{result.num_vehicles}")
-    c3.metric("Feasibility", "Feasible" if result.is_feasible else "Infeasible")
+    avg_util = (
+        sum(s.utilization_pct for s in result.validation.route_stats) / result.num_vehicles
+        if result.num_vehicles > 0
+        else 0.0
+    )
+    c3.metric("Avg Utilization", f"{avg_util:.1f}%")
     c4.metric("Elapsed Time", f"{result.elapsed_time:.2f} s")
     c5.metric("Best Found At", f"{result.best_found_time:.2f} s")
 
@@ -146,6 +259,13 @@ def _render_result_details(
             }
         )
     df = pd.DataFrame(rows)
+
+    st.plotly_chart(
+        _build_utilization_figure(df),
+        use_container_width=True,
+        key=f"{key_prefix}_util",
+    )
+
     st.subheader("Vehicle-Wise Route Breakdown")
     st.dataframe(df, use_container_width=True, hide_index=True)
 
@@ -161,7 +281,7 @@ def _render_result_details(
         "routes": result.routes,
     }
     st.download_button(
-        label="Download Solution JSON",
+        label="⬇ Download Solution JSON",
         data=json.dumps(export_payload, indent=2),
         file_name=f"{result.instance_name}_solution.json",
         mime="application/json",
@@ -170,14 +290,22 @@ def _render_result_details(
 
 
 def main() -> None:
-    st.title("Vehicle Routing Decision-Support System (CVRP)")
-    st.caption(
-        "Upload a standard EUC_2D CVRP `.vrp` file to compute, validate, visualize, and compare routing plans."
+    st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="hero-banner">
+            <p class="hero-title">🧭 OptiRoute — Vehicle Routing Studio</p>
+            <p class="hero-subtitle">
+                Interactive Capacitated Vehicle Routing (CVRP) Optimization, Validation & Scenario Analytics
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    uploaded = st.file_uploader("Upload `.vrp` instance file", type=["vrp"])
+    uploaded = st.file_uploader("Upload a standard `EUC_2D` `.vrp` instance file", type=["vrp"])
     if uploaded is None:
-        st.info("Please upload a standard CVRP `.vrp` file to begin.")
+        st.info("Upload a `.vrp` file above to inspect customers, run benchmark optimization, or compare what-if scenarios.")
         return
 
     file_bytes = uploaded.getvalue()
@@ -196,24 +324,24 @@ def main() -> None:
 
     instance: CVRPInstance = st.session_state["instance"]
 
-    # Instance overview bar
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Instance", instance.name)
     m2.metric("Customers", instance.dimension - 1)
     m3.metric("Depot ID", instance.depot_id)
     m4.metric("Vehicle Capacity", instance.capacity)
-    m5.metric("Total Demand", instance.total_demand)
+    m5.metric("Total Demand", f"{instance.total_demand:,}")
 
+    st.write("")
     tab_bench, tab_scen = st.tabs(
-        ["Benchmark Mode (Standard CVRP)", "Scenario Explorer (What-If Analysis)"]
+        ["📊 Benchmark Mode (Standard CVRP)", "🧪 Scenario Explorer (What-If Analysis)"]
     )
 
     with tab_bench:
-        st.markdown(
-            "**Default Benchmark Settings:** Original capacity, unrestricted homogeneous fleet, "
-            "integer `EUC_2D` distance, `seed = 42`, monotonic deadline `<= 30.0s`."
+        st.caption(
+            "Default Benchmark Settings: Original capacity, unrestricted homogeneous fleet, "
+            "integer EUC_2D distance, seed = 42, monotonic deadline <= 30.0s."
         )
-        col_t, col_btn = st.columns([2, 1])
+        col_t, col_btn = st.columns([3, 1])
         with col_t:
             bench_time = st.slider(
                 "Optimization Time Limit (seconds)",
@@ -225,7 +353,7 @@ def main() -> None:
             )
         with col_btn:
             st.write("")
-            run_bench = st.button("Run Benchmark Optimization", type="primary", use_container_width=True)
+            run_bench = st.button("▶ Run Benchmark", type="primary", use_container_width=True)
 
         if run_bench:
             with st.spinner(f"Optimizing {instance.name} (up to {bench_time:.0f}s)..."):
@@ -246,9 +374,9 @@ def main() -> None:
             )
 
     with tab_scen:
-        st.markdown(
+        st.caption(
             "Explore alternative operating conditions separately from benchmark results. "
-            "Saved scenarios can be compared side-by-side below."
+            "Saved scenarios are compared side-by-side below."
         )
         sc1, sc2, sc3, sc4 = st.columns(4)
         with sc1:
@@ -279,7 +407,7 @@ def main() -> None:
                 else None
             )
 
-        sc5, sc6, sc7 = st.columns([1, 1, 1])
+        sc5, sc6, sc7 = st.columns([2, 1, 1])
         with sc5:
             scen_time = st.slider(
                 "Scenario Time Limit (s)",
@@ -293,7 +421,7 @@ def main() -> None:
             scen_seed = st.number_input("Random Seed", min_value=0, value=42, step=1)
         with sc7:
             st.write("")
-            run_scen = st.button("Run & Save Scenario", type="primary", use_container_width=True)
+            run_scen = st.button("＋ Run & Save Scenario", type="primary", use_container_width=True)
 
         if run_scen:
             scen_inst = _scale_instance_demands(instance, demand_mult)
@@ -350,6 +478,20 @@ def main() -> None:
             st.subheader("Scenario Comparison")
             comp_df = pd.DataFrame(comp_rows)
             st.dataframe(comp_df, use_container_width=True, hide_index=True)
+
+            if len(comp_df) >= 2:
+                fig_comp = px.bar(
+                    comp_df,
+                    x="Scenario",
+                    y="Total Distance",
+                    color="Vehicles",
+                    text="Total Distance",
+                    template="plotly_white",
+                    title="Scenario Total Distance Comparison",
+                )
+                fig_comp.update_traces(texttemplate="%{text:,}", textposition="outside")
+                fig_comp.update_layout(height=340, margin=dict(l=20, r=20, t=45, b=20))
+                st.plotly_chart(fig_comp, use_container_width=True, key="scen_comp_chart")
 
             selected_idx = st.selectbox(
                 "Inspect Scenario Details",
