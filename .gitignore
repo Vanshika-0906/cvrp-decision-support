@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+venv/
+
+# Mandatory local-only development log and instructor-provided instances
+NOTE.md
+*.vrp
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Logs, environment, and secrets
+*.log
+.env
+.streamlit/secrets.toml
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
