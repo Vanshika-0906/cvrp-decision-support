@@ -19,42 +19,75 @@ st.set_page_config(
     layout="wide",
 )
 
-ROUTE_PALETTE = [
-    "#2563eb", "#dc2626", "#16a34a", "#d97706", "#9333ea", "#0891b2",
-    "#e11d48", "#65a30d", "#ea580c", "#4f46e5", "#0d9488", "#c026d3",
-    "#ca8a04", "#0284c7", "#be123c", "#15803d", "#7c3aed", "#b45309",
-    "#0369a1", "#a21caf", "#4d7c0f", "#c2410c", "#4338ca", "#0f766e",
-]
+PALETTES: dict[str, list[str]] = {
+    "Ocean & Emerald": [
+        "#0284c7", "#0d9488", "#2563eb", "#059669", "#4f46e5", "#0891b2",
+        "#16a34a", "#0369a1", "#1d4ed8", "#0f766e", "#047857", "#4338ca",
+    ],
+    "Vivid High-Contrast": [
+        "#2563eb", "#dc2626", "#16a34a", "#d97706", "#9333ea", "#0891b2",
+        "#e11d48", "#65a30d", "#ea580c", "#4f46e5", "#0d9488", "#c026d3",
+        "#ca8a04", "#0284c7", "#be123c", "#15803d", "#7c3aed", "#b45309",
+    ],
+    "Sunset & Coral": [
+        "#e11d48", "#ea580c", "#d97706", "#9333ea", "#db2777", "#dc2626",
+        "#f59e0b", "#c026d3", "#be123c", "#c2410c", "#7c3aed", "#b91c1c",
+    ],
+    "Pastel Clean": [
+        "#60a5fa", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#38bdf8",
+        "#fb7185", "#4ade80", "#facc15", "#818cf8", "#2dd4bf", "#fb923c",
+    ],
+}
 
 HERO_SVG = """
-<svg viewBox="0 0 260 130" width="240" height="120" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 280 130" width="260" height="120" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="routeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38bdf8"/>
       <stop offset="100%" stop-color="#818cf8"/>
     </linearGradient>
-    <linearGradient id="routeGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+    <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#34d399"/>
       <stop offset="100%" stop-color="#facc15"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="248" height="118" rx="14" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-  <path d="M130 65 L52 32 L38 82 L88 102 Z" fill="none" stroke="url(#routeGrad1)" stroke-width="2.5" stroke-dasharray="5 3"/>
-  <path d="M130 65 L196 28 L226 68 L178 104 Z" fill="none" stroke="url(#routeGrad2)" stroke-width="2.5"/>
-  <circle cx="52" cy="32" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="38" cy="82" r="5" fill="#818cf8" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="88" cy="102" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="196" cy="28" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="226" cy="68" r="5" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="178" cy="104" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
-  <polygon points="130,52 134,61 144,62 136,68 139,78 130,72 121,78 124,68 116,62 126,61" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="6" y="6" width="268" height="118" rx="14" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <path d="M140 65 L52 30 L34 82 L92 104 Z" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <path d="M140 65 L208 26 L244 68 L192 104 Z" fill="none" stroke="url(#g2)" stroke-width="2.5"/>
+  <circle cx="52" cy="30" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="34" cy="82" r="5" fill="#818cf8" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="92" cy="104" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="208" cy="26" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="244" cy="68" r="5" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="192" cy="104" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
+  <polygon points="140,51 144,60 154,61 146,68 149,78 140,72 131,78 134,68 126,61 136,60" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
 </svg>
 """
+
+CARD_ICONS = [
+    """<svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#e0f2fe"/>
+      <path d="M20 22h24v20H20z" fill="#0284c7" rx="3"/>
+      <path d="M24 28h16M24 34h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>""",
+    """<svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#dcfce7"/>
+      <path d="M18 42 C22 22, 42 42, 46 20" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="18" cy="42" r="4" fill="#0f172a"/>
+      <circle cx="46" cy="20" r="4" fill="#16a34a"/>
+    </svg>""",
+    """<svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#fef3c7"/>
+      <rect x="18" y="32" width="7" height="14" rx="2" fill="#d97706"/>
+      <rect x="29" y="22" width="7" height="24" rx="2" fill="#f59e0b"/>
+      <rect x="40" y="27" width="7" height="19" rx="2" fill="#0284c7"/>
+    </svg>""",
+]
 
 CUSTOM_CSS = """
 <style>
     .block-container {
-        padding-top: 1.25rem;
+        padding-top: 1.2rem;
         padding-bottom: 2.5rem;
     }
     .hero-banner {
@@ -63,7 +96,7 @@ CUSTOM_CSS = """
         border-radius: 16px;
         color: #ffffff;
         margin-bottom: 1.25rem;
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -119,13 +152,13 @@ CUSTOM_CSS = """
         background: #ffffff !important;
         border: 1px solid #cbd5e1;
         border-radius: 14px;
-        padding: 1.2rem;
+        padding: 1.25rem;
         text-align: center;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
         height: 100%;
     }
     .step-card h4 {
-        margin: 0.6rem 0 0.3rem 0;
+        margin: 0.65rem 0 0.3rem 0;
         color: #0f172a !important;
     }
     .step-card p {
@@ -160,10 +193,10 @@ CUSTOM_CSS = """
 def _util_color(pct: float) -> str:
     """Return semantic color code for capacity utilization."""
     if pct >= 85.0:
-        return "#16a34a"  # High utilization (green)
+        return "#16a34a"
     if pct >= 60.0:
-        return "#f59e0b"  # Moderate utilization (amber)
-    return "#ef4444"      # Low utilization (red)
+        return "#f59e0b"
+    return "#ef4444"
 
 
 def _scale_instance_demands(instance: CVRPInstance, multiplier: float) -> CVRPInstance:
@@ -184,47 +217,71 @@ def _build_route_figure(
     result: SolveResult,
     title: str,
     color_mode: str,
-    spotlight_vehicle: int | None,
-    dark_canvas: bool,
+    palette_name: str,
+    active_vehicles: set[int] | None,
+    show_lines: bool,
+    show_stop_numbers: bool,
+    highlight_customer: int | None,
 ) -> go.Figure:
-    """Build an interactive Plotly map with color-coding modes and route spotlighting."""
+    """Build a clear, uncluttered Plotly route map with selectable palettes & filters."""
     fig = go.Figure()
+    palette = PALETTES.get(palette_name, PALETTES["Ocean & Emerald"])
     max_demand = max((instance.demands[nid] for nid in instance.customer_ids), default=1) or 1
 
+    # Draw background / unselected customers as subtle slate dots so map stays clean
+    if active_vehicles is not None:
+        bg_xs, bg_ys, bg_texts = [], [], []
+        for stat in result.validation.route_stats:
+            if stat.vehicle_id in active_vehicles:
+                continue
+            for nid in stat.route_node_ids[1:-1]:
+                bg_xs.append(instance.coords[nid][0])
+                bg_ys.append(instance.coords[nid][1])
+                bg_texts.append(f"Customer {nid} · Vehicle {stat.vehicle_id} · Demand {instance.demands[nid]}")
+        if bg_xs:
+            fig.add_trace(
+                go.Scatter(
+                    x=bg_xs,
+                    y=bg_ys,
+                    mode="markers",
+                    name="Other Customers",
+                    marker=dict(color="#cbd5e1", size=5, opacity=0.55),
+                    text=bg_texts,
+                    hoverinfo="text",
+                )
+            )
+
     for idx, stat in enumerate(result.validation.route_stats):
-        is_spotlit = spotlight_vehicle is None or stat.vehicle_id == spotlight_vehicle
+        if active_vehicles is not None and stat.vehicle_id not in active_vehicles:
+            continue
+
         if color_mode == "Capacity Utilization":
             base_color = _util_color(stat.utilization_pct)
         else:
-            base_color = ROUTE_PALETTE[idx % len(ROUTE_PALETTE)]
-
-        line_opacity = 0.92 if is_spotlit else 0.14
-        line_width = 3.2 if (spotlight_vehicle is not None and is_spotlit) else 1.8
+            base_color = palette[idx % len(palette)]
 
         seq = stat.route_node_ids
         xs = [instance.coords[nid][0] for nid in seq]
         ys = [instance.coords[nid][1] for nid in seq]
 
-        fig.add_trace(
-            go.Scatter(
-                x=xs,
-                y=ys,
-                mode="lines",
-                name=f"V{stat.vehicle_id} · d={stat.distance:,} · {stat.utilization_pct:.0f}%",
-                legendgroup=f"v{stat.vehicle_id}",
-                line=dict(color=base_color, width=line_width),
-                opacity=line_opacity,
-                hoverinfo="skip",
+        if show_lines:
+            fig.add_trace(
+                go.Scatter(
+                    x=xs,
+                    y=ys,
+                    mode="lines",
+                    name=f"V{stat.vehicle_id} · d={stat.distance:,} · {stat.utilization_pct:.0f}%",
+                    legendgroup=f"v{stat.vehicle_id}",
+                    line=dict(color=base_color, width=2.4 if active_vehicles else 1.7),
+                    opacity=0.9 if active_vehicles else 0.78,
+                    hoverinfo="skip",
+                )
             )
-        )
 
         cust_ids = seq[1:-1]
         c_xs = [instance.coords[nid][0] for nid in cust_ids]
         c_ys = [instance.coords[nid][1] for nid in cust_ids]
-        sizes = [
-            (7 + 7 * (instance.demands[nid] / max_demand)) if is_spotlit else 4
-            for nid in cust_ids
-        ]
+        sizes = [6 + 6 * (instance.demands[nid] / max_demand) for nid in cust_ids]
         hover_texts = [
             f"<b>Customer {nid}</b> (Stop #{stop_i}/{len(cust_ids)})<br>"
             f"Vehicle: <b>{stat.vehicle_id}</b> (Util: {stat.utilization_pct:.1f}%)<br>"
@@ -235,42 +292,59 @@ def _build_route_figure(
 
         marker_dict: dict = dict(
             size=sizes,
-            opacity=0.95 if is_spotlit else 0.22,
-            line=dict(color="white" if not dark_canvas else "#0f172a", width=0.7),
+            opacity=0.95,
+            line=dict(color="#ffffff", width=0.8),
         )
-        if color_mode == "Customer Demand" and is_spotlit:
+        if color_mode == "Customer Demand":
             marker_dict["color"] = [instance.demands[nid] for nid in cust_ids]
             marker_dict["colorscale"] = "Turbo"
             marker_dict["cmin"] = 1
             marker_dict["cmax"] = max_demand
-            marker_dict["showscale"] = idx == 0 or (spotlight_vehicle == stat.vehicle_id)
+            marker_dict["showscale"] = idx == 0 or (active_vehicles is not None and len(active_vehicles) == 1)
             if marker_dict["showscale"]:
                 marker_dict["colorbar"] = dict(title="Demand", x=1.18)
         else:
             marker_dict["color"] = base_color
 
-        mode_str = (
-            "markers+text"
-            if (spotlight_vehicle is not None and is_spotlit and len(cust_ids) <= 30)
-            else "markers"
-        )
+        show_nums = show_stop_numbers and (active_vehicles is not None and len(active_vehicles) <= 3)
         fig.add_trace(
             go.Scatter(
                 x=c_xs,
                 y=c_ys,
-                mode=mode_str,
-                text=[str(i) for i in range(1, len(cust_ids) + 1)] if "text" in mode_str else None,
+                mode="markers+text" if show_nums else "markers",
+                text=[str(i) for i in range(1, len(cust_ids) + 1)] if show_nums else None,
                 textposition="top center",
-                textfont=dict(size=9, color="#f8fafc" if dark_canvas else "#0f172a"),
-                name=f"V{stat.vehicle_id} stops",
+                textfont=dict(size=9, color="#0f172a"),
+                name=f"V{stat.vehicle_id}" if not show_lines else f"V{stat.vehicle_id} stops",
                 legendgroup=f"v{stat.vehicle_id}",
-                showlegend=False,
+                showlegend=not show_lines,
                 marker=marker_dict,
                 hovertext=hover_texts,
                 hoverinfo="text",
             )
         )
 
+    # Highlight searched customer if any
+    if highlight_customer is not None and highlight_customer in instance.coords:
+        hx, hy = instance.coords[highlight_customer]
+        fig.add_trace(
+            go.Scatter(
+                x=[hx],
+                y=[hy],
+                mode="markers",
+                name=f"Customer {highlight_customer}",
+                marker=dict(
+                    color="#ef4444",
+                    size=17,
+                    symbol="diamond",
+                    line=dict(color="#0f172a", width=2),
+                ),
+                text=[f"<b>Selected Customer {highlight_customer}</b><br>Demand: {instance.demands[highlight_customer]}"],
+                hoverinfo="text",
+            )
+        )
+
+    # Depot marker on top
     dx, dy = instance.coords[instance.depot_id]
     fig.add_trace(
         go.Scatter(
@@ -291,9 +365,9 @@ def _build_route_figure(
 
     fig.update_layout(
         title=dict(text=title, font=dict(size=16)),
-        template="plotly_dark" if dark_canvas else "plotly_white",
-        paper_bgcolor="#0f172a" if dark_canvas else "#ffffff",
-        plot_bgcolor="#111827" if dark_canvas else "#f8fafc",
+        template="plotly_white",
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#f8fafc",
         xaxis_title="X Coordinate",
         yaxis_title="Y Coordinate",
         height=620,
@@ -308,8 +382,8 @@ def _build_route_figure(
         ),
         hovermode="closest",
     )
-    fig.update_yaxes(scaleanchor="x", scaleratio=1, showgrid=True, gridcolor="rgba(148,163,184,0.2)")
-    fig.update_xaxes(showgrid=True, gridcolor="rgba(148,163,184,0.2)")
+    fig.update_yaxes(scaleanchor="x", scaleratio=1, showgrid=True, gridcolor="rgba(148,163,184,0.22)")
+    fig.update_xaxes(showgrid=True, gridcolor="rgba(148,163,184,0.22)")
     return fig
 
 
@@ -363,7 +437,7 @@ def _render_result_details(
     key_prefix: str,
     title: str,
 ) -> None:
-    """Render KPI metrics, interactive map controls, analytics charts, table, and export."""
+    """Render KPI metrics, clutter-free map controls, analytics charts, table, and exports."""
     badge_html = (
         '<span class="status-badge-ok">✓ FEASIBLE SOLUTION</span>'
         if result.is_feasible
@@ -387,28 +461,91 @@ def _render_result_details(
     if not result.is_feasible:
         st.error("Validation errors detected:\n- " + "\n- ".join(result.validation.errors))
 
-    # Map styling & color-coding controls
-    mc1, mc2, mc3 = st.columns([2, 2, 1])
+    # Build customer -> vehicle lookup for quick search
+    cust_to_vehicle: dict[int, tuple[int, int]] = {}
+    for s in result.validation.route_stats:
+        for pos, nid in enumerate(s.route_node_ids[1:-1], start=1):
+            cust_to_vehicle[nid] = (s.vehicle_id, pos)
+
+    # Clear map filter & color palette controls
+    st.subheader("Interactive Route Map")
+    mc1, mc2, mc3, mc4 = st.columns([2, 2, 2, 1.5])
     with mc1:
+        view_filter = st.selectbox(
+            "Route Visibility",
+            options=[
+                "Top 5 Longest Routes (Clean)",
+                "All Routes",
+                "Lowest Utilization (< 75%)",
+                "Pick Specific Vehicles",
+            ],
+            key=f"{key_prefix}_vfilter",
+        )
+    with mc2:
         color_mode = st.selectbox(
-            "Map Color Coding",
+            "Color Coding",
             options=["Vehicle Route", "Capacity Utilization", "Customer Demand"],
             key=f"{key_prefix}_cmode",
         )
-    with mc2:
-        veh_options = [None] + [s.vehicle_id for s in result.validation.route_stats]
-        spotlight = st.selectbox(
-            "Spotlight Vehicle (shows numbered stop order)",
-            options=veh_options,
-            format_func=lambda v: "All Vehicles" if v is None else f"Vehicle {v}",
-            key=f"{key_prefix}_spot",
-        )
     with mc3:
-        st.write("")
-        dark_canvas = st.toggle("Dark Map", value=False, key=f"{key_prefix}_dark")
+        palette_name = st.selectbox(
+            "Color Palette",
+            options=list(PALETTES.keys()),
+            key=f"{key_prefix}_pal",
+        )
+    with mc4:
+        show_lines = st.checkbox("Show Route Lines", value=True, key=f"{key_prefix}_lines")
+        show_nums = st.checkbox("Stop Numbers", value=True, key=f"{key_prefix}_nums")
+
+    active_vehicles: set[int] | None = None
+    if view_filter == "Top 5 Longest Routes (Clean)":
+        top5 = sorted(result.validation.route_stats, key=lambda s: s.distance, reverse=True)[:5]
+        active_vehicles = {s.vehicle_id for s in top5}
+    elif view_filter == "Lowest Utilization (< 75%)":
+        low = [s.vehicle_id for s in result.validation.route_stats if s.utilization_pct < 75.0]
+        active_vehicles = set(low) if low else {result.validation.route_stats[0].vehicle_id}
+    elif view_filter == "Pick Specific Vehicles":
+        all_v = [s.vehicle_id for s in result.validation.route_stats]
+        picked = st.multiselect(
+            "Select Vehicles to Highlight",
+            options=all_v,
+            default=all_v[:3],
+            key=f"{key_prefix}_pick",
+        )
+        active_vehicles = set(picked) if picked else set()
+
+    # Customer ID lookup feature
+    lk1, lk2 = st.columns([1.5, 3])
+    with lk1:
+        lookup_options = [None] + sorted(instance.customer_ids)
+        highlight_customer = st.selectbox(
+            "Find Customer ID on Map",
+            options=lookup_options,
+            format_func=lambda c: "— None —" if c is None else f"Customer {c}",
+            key=f"{key_prefix}_cust_lookup",
+        )
+    with lk2:
+        if highlight_customer is not None and highlight_customer in cust_to_vehicle:
+            vid, stop_no = cust_to_vehicle[highlight_customer]
+            st.info(
+                f"Customer **{highlight_customer}** (Demand: {instance.demands[highlight_customer]}) "
+                f"is served by **Vehicle {vid}** at **Stop #{stop_no}**."
+            )
+            if active_vehicles is not None:
+                active_vehicles.add(vid)
 
     st.plotly_chart(
-        _build_route_figure(instance, result, title, color_mode, spotlight, dark_canvas),
+        _build_route_figure(
+            instance,
+            result,
+            title,
+            color_mode,
+            palette_name,
+            active_vehicles,
+            show_lines,
+            show_nums,
+            highlight_customer,
+        ),
         use_container_width=True,
         key=f"{key_prefix}_plot",
     )
@@ -458,6 +595,7 @@ def _render_result_details(
         },
     )
 
+    dl1, dl2, _ = st.columns([1, 1, 2])
     export_payload = {
         "instance_name": result.instance_name,
         "is_feasible": result.is_feasible,
@@ -469,40 +607,53 @@ def _render_result_details(
         "time_limit_sec": result.time_limit,
         "routes": result.routes,
     }
-    st.download_button(
-        label="⬇ Download Solution JSON",
-        data=json.dumps(export_payload, indent=2),
-        file_name=f"{result.instance_name}_solution.json",
-        mime="application/json",
-        key=f"{key_prefix}_dl",
-    )
+    with dl1:
+        st.download_button(
+            label="⬇ Download Solution JSON",
+            data=json.dumps(export_payload, indent=2),
+            file_name=f"{result.instance_name}_solution.json",
+            mime="application/json",
+            key=f"{key_prefix}_dl_json",
+        )
+    with dl2:
+        st.download_button(
+            label="⬇ Download Route Table CSV",
+            data=df.to_csv(index=False),
+            file_name=f"{result.instance_name}_routes.csv",
+            mime="text/csv",
+            key=f"{key_prefix}_dl_csv",
+        )
 
 
 def _render_onboarding_cards() -> None:
-    """Render visual 3-step onboarding cards when no file is uploaded yet."""
+    """Render visual 3-step onboarding cards with SVG icons when no file is uploaded."""
     c1, c2, c3 = st.columns(3)
     cards = [
         (
-            "📦 1. Upload `.vrp` Instance",
+            CARD_ICONS[0],
+            "1. Upload `.vrp` Instance",
             "Load any standard EUC_2D CVRP file in memory — isolated per session.",
-            "#e0f2fe",
+            "#0284c7",
         ),
         (
-            "🧭 2. Optimize & Map Routes",
-            "Run the 30s custom metaheuristic and inspect color-coded routes on the map.",
-            "#dcfce7",
+            CARD_ICONS[1],
+            "2. Clear Route Mapping",
+            "Filter top routes, switch color palettes, and inspect stop sequences.",
+            "#16a34a",
         ),
         (
-            "🧪 3. Compare Scenarios",
+            CARD_ICONS[2],
+            "3. Compare Scenarios",
             "Test capacity shifts, demand surges, or fleet caps side-by-side.",
-            "#fef3c7",
+            "#d97706",
         ),
     ]
-    for col, (heading, desc, bg) in zip((c1, c2, c3), cards):
+    for col, (icon_svg, heading, desc, accent) in zip((c1, c2, c3), cards):
         with col:
             st.markdown(
                 f"""
-                <div class="step-card" style="border-top: 4px solid {bg};">
+                <div class="step-card" style="border-top: 4px solid {accent};">
+                    <div>{icon_svg}</div>
                     <h4>{heading}</h4>
                     <p>{desc}</p>
                 </div>
@@ -524,7 +675,7 @@ def main() -> None:
                 <div class="hero-pills">
                     <span class="hero-pill">EUC_2D Integer Metric</span>
                     <span class="hero-pill">30s Monotonic Deadline</span>
-                    <span class="hero-pill">Color-Coded Route Mapping</span>
+                    <span class="hero-pill">4 Color Palettes</span>
                     <span class="hero-pill">What-If Scenario Lab</span>
                 </div>
             </div>
