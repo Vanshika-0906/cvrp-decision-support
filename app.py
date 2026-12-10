@@ -75,10 +75,11 @@ CUSTOM_CSS = """
         font-weight: 800;
         margin: 0;
         letter-spacing: -0.02em;
+        color: #ffffff !important;
     }
     .hero-subtitle {
         font-size: 0.98rem;
-        color: #bae6fd;
+        color: #e0f2fe !important;
         margin-top: 0.35rem;
         margin-bottom: 0.6rem;
     }
@@ -88,37 +89,48 @@ CUSTOM_CSS = """
         flex-wrap: wrap;
     }
     .hero-pill {
-        background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         padding: 0.22rem 0.65rem;
         border-radius: 999px;
         font-size: 0.78rem;
-        color: #f0f9ff;
+        color: #ffffff !important;
     }
     div[data-testid="stMetric"] {
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-        border: 1px solid #e2e8f0;
-        border-left: 4px solid #0ea5e9;
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 4px solid #0ea5e9 !important;
         border-radius: 10px;
         padding: 0.75rem 1rem;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"] * {
+        color: #334155 !important;
+        font-weight: 600 !important;
+    }
+    div[data-testid="stMetric"] [data-testid="stMetricValue"],
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] * {
+        color: #0f172a !important;
+        font-weight: 700 !important;
     }
     .step-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1;
         border-radius: 14px;
         padding: 1.2rem;
         text-align: center;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         height: 100%;
     }
     .step-card h4 {
         margin: 0.6rem 0 0.3rem 0;
-        color: #0f172a;
+        color: #0f172a !important;
     }
     .step-card p {
         margin: 0;
-        color: #475569;
+        color: #334155 !important;
         font-size: 0.9rem;
     }
     .status-badge-ok {
