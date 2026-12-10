@@ -405,7 +405,7 @@ def _render_result_details(
         )
     with mc3:
         st.write("")
-        dark_canvas = st.toggle("Dark Map", value=True, key=f"{key_prefix}_dark")
+        dark_canvas = st.toggle("Dark Map", value=False, key=f"{key_prefix}_dark")
 
     st.plotly_chart(
         _build_route_figure(instance, result, title, color_mode, spotlight, dark_canvas),
